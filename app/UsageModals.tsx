@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 const models = [
   "josie-labs/JOSIE-3-0.8B-OSS",
   "josie-labs/JOSIE-3-2B-OSS",
+  "josie-labs/JOSIE-3-3B-OSS",
   "josie-labs/JOSIE-3-4B-OSS",
   "josie-labs/JOSIE-3-9B-OSS",
 ];
@@ -12,8 +13,13 @@ const models = [
 const depths = ["none", "low", "medium", "high", "ultra"] as const;
 type Depth = (typeof depths)[number];
 
-const templateArg = (depth: Depth) =>
-  depth === "none" ? "enable_thinking=False" : `reasoning_effort="${depth}"`;
+// The 3B is instruct-only: its template has no reasoning switch.
+const INSTRUCT_ONLY = new Set(["josie-labs/JOSIE-3-3B-OSS"]);
+
+const templateArg = (model: string, depth: Depth) => {
+  if (INSTRUCT_ONLY.has(model)) return "";
+  return `\n    ${depth === "none" ? "enable_thinking=False" : `reasoning_effort="${depth}"`},`;
+};
 
 const snippets = {
   transformers: (model: string, depth: Depth) => `from transformers import AutoModelForImageTextToText, AutoProcessor
@@ -28,8 +34,7 @@ inputs = processor.apply_chat_template(
     add_generation_prompt=True,
     tokenize=True,
     return_dict=True,
-    return_tensors="pt",
-    ${templateArg(depth)},
+    return_tensors="pt",${templateArg(model, depth)}
 ).to(model.device)
 
 out = model.generate(**inputs, max_new_tokens=8192)
@@ -42,8 +47,7 @@ model, processor = load("${model}")
 prompt = apply_chat_template(
     processor,
     model.config,
-    "Introduce yourself in one sentence.",
-    ${templateArg(depth)},
+    "Introduce yourself in one sentence.",${templateArg(model, depth)}
 )
 print(generate(model, processor, prompt, max_tokens=8192).text)`,
 };
@@ -124,25 +128,29 @@ export default function UsageModals() {
             </button>
           </div>
           <pre><code>{currentSnippet}</code></pre>
-          <div className="inferenceSettings">
-            <span>Reasoning depth</span>
-            <div className="depthPicker" role="radiogroup" aria-label="Reasoning depth">
-              {depths.map((option) => (
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={depth === option}
-                  key={option}
-                  onClick={() => {
-                    setDepth(option);
-                    setCopied(false);
-                  }}
-                >
-                  {option}
-                </button>
-              ))}
+          {INSTRUCT_ONLY.has(model) ? (
+            <p className="instructNote">The 3B is instruct-only: no reasoning depths, it always answers directly.</p>
+          ) : (
+            <div className="inferenceSettings">
+              <span>Reasoning depth</span>
+              <div className="depthPicker" role="radiogroup" aria-label="Reasoning depth">
+                {depths.map((option) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={depth === option}
+                    key={option}
+                    onClick={() => {
+                      setDepth(option);
+                      setCopied(false);
+                    }}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
           <button className="copyCode" type="button" onClick={copyCode}>
             {copied ? "Copied" : "Copy code"} <span>{copied ? "✓" : "□"}</span>
           </button>

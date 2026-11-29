@@ -18,6 +18,7 @@ SOURCE = PUBLIC / "02-calm-breeze-transparent.svg"
 STAGES = {
     "josie-3-0.8b-tree.svg": (0.46, 0.56, 0.36, 1),
     "josie-3-2b-tree.svg": (0.64, 0.72, 0.56, 4),
+    "josie-3-3b-tree.svg": (0.73, 0.79, 0.67, 6),
     "josie-3-4b-tree.svg": (0.82, 0.86, 0.78, 9),
     "josie-3-9b-tree.svg": (1.00, 1.00, 1.00, 18),
 }
