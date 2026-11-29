@@ -1,6 +1,7 @@
 import UsageModals from "./UsageModals";
 import ScrollEffects from "./ScrollEffects";
 import ConstitutionAudioPlayer from "./ConstitutionAudioPlayer";
+import BenchmarkChart from "./BenchmarkChart";
 import { publicAsset } from "./publicAsset";
 
 const JOSIE_3_COLLECTION = "https://huggingface.co/collections/josie-labs/josie-3-oss-6b09bb5a1c0da21d95ecffa1";
@@ -216,6 +217,7 @@ export default function Home() {
         <a className="brand" href="#top">JOSIE</a>
         <div className="navLinks">
           <a href="#josie-three">JOSIE-3</a>
+          <a href="#benchmarks">Benchmarks</a>
           <a href="#reasoning">Reasoning</a>
           <a href="#agentic">Agentic</a>
           <a href="#report">Report</a>
@@ -290,6 +292,15 @@ export default function Home() {
             The 0.8B, 2B, 4B and 9B are Qwen3.5 vision-language checkpoints—Gated DeltaNet linear attention plus gated full attention—with five reasoning depths and agentic training. The 3B is the special one: built on Mistral AI’s Ministral 3 3B and trained only on JOSIE-3’s Phase 1 instruct conversations, with no reasoning and no agentic data. Apache 2.0.
           </p>
         </div>
+      </section>
+
+      <section className="benchmarks shell" id="benchmarks">
+        <div className="sectionLead" data-reveal>
+          <span>Benchmarks</span>
+          <h2>Measured against<br />the base.</h2>
+          <p>ARC-Challenge with reasoning off: each JOSIE-3 model against the base model it was fine-tuned from. More benchmarks and the remaining sizes will follow.</p>
+        </div>
+        <div data-reveal><BenchmarkChart /></div>
       </section>
 
       <section className="reasoning shell" id="reasoning">
