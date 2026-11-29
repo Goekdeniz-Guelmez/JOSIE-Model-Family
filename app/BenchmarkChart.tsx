@@ -15,9 +15,16 @@ const RESULTS: {
     base: "Ministral-3-3B-Base-2512",
     josie: null,
     baseScore: 85.5,
-    baseNote: "Ministral-3-3B-Base-2512 score as reported by Mistral (Ministral 3 paper), not run in our setup.",
+    baseNote: "Ministral 3 base scores as reported by Mistral (Ministral 3 paper), not run in our setup.",
   },
   { size: "4B", base: "Qwen3.5-4B", josie: 92.0, baseScore: 51.5 },
+  {
+    size: "8B",
+    base: "Ministral-3-8B-Base-2512",
+    josie: null,
+    baseScore: 88.0,
+    baseNote: "Ministral 3 base scores as reported by Mistral (Ministral 3 paper), not run in our setup.",
+  },
   { size: "9B", base: "Qwen3.5-9B", josie: 94.5, baseScore: 54.5, josieNote: "JOSIE-3 9B measured with 8-bit quantized weights." },
 ];
 
@@ -26,10 +33,14 @@ const TICKS = [0, 25, 50, 75, 100];
 const format = (value: number | null, mark = "") => (value === null ? "Pending" : `${value.toFixed(1)}%${mark}`);
 const josieMark = (row: (typeof RESULTS)[number]) => (row.josieNote ? "*" : "");
 const baseMark = (row: (typeof RESULTS)[number]) => (row.baseNote ? "†" : "");
-const NOTES = RESULTS.flatMap((row) => [
-  ...(row.josieNote ? [`* ${row.josieNote}`] : []),
-  ...(row.baseNote ? [`† ${row.baseNote}`] : []),
-]);
+const NOTES = [
+  ...new Set(
+    RESULTS.flatMap((row) => [
+      ...(row.josieNote ? [`* ${row.josieNote}`] : []),
+      ...(row.baseNote ? [`† ${row.baseNote}`] : []),
+    ]),
+  ),
+];
 
 function delta(josie: number | null, base: number | null) {
   if (josie === null || base === null) return null;

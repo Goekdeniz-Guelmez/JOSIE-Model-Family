@@ -197,9 +197,8 @@ html.has-scrolled .scrollGlassEdge { opacity: 1; }
   background: transparent; color: inherit; display: flex; justify-content: space-between;
   text-transform: uppercase; letter-spacing: .12em; font-size: .62rem; cursor: pointer;
 }
-.modelCards { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,244,223,.7); }
-.modelCard { min-height: 470px; padding: 22px; border-right: 1px solid rgba(255,244,223,.7); display: flex; flex-direction: column; transition: background .2s, color .2s; }
-.modelCard:first-child { border-left: 1px solid rgba(255,244,223,.7); }
+.modelCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.modelCard { min-height: 470px; padding: 22px; border: 1px solid rgba(255,244,223,.7); display: flex; flex-direction: column; transition: background .2s, color .2s; }
 .modelCard:hover { background: rgba(255,244,223,.08); }
 .modelSize { font-size: clamp(4rem, 8vw, 8rem); letter-spacing: -.08em; line-height: .8; font-family: var(--font-serif); }
 .modelTree {
@@ -420,11 +419,6 @@ html.has-scrolled .scrollGlassEdge { opacity: 1; }
 }
 .footer p { text-align: center; }.footer > a { text-align: right; }
 
-@media (max-width: 1200px) {
-  .modelCards { grid-template-columns: repeat(3, 1fr); border-top: 0; gap: 16px; }
-  .modelCard, .modelCard:first-child { border: 1px solid rgba(255,244,223,.7); }
-}
-
 @media (max-width: 900px) {
   .shell { width: min(100% - 36px, 700px); }
   .navLinks a:not(:last-child) { display: none; }
@@ -435,8 +429,8 @@ html.has-scrolled .scrollGlassEdge { opacity: 1; }
   .kicker { padding-top: 0; }.star { display: none; }
   .sectionLead { grid-template-columns: 1fr; gap: 30px; }.sectionLead > span { padding-top: 0; }
   .rangeLead { grid-template-columns: 1fr; gap: 26px; }
-  .modelCards { grid-template-columns: 1fr; border-top: 0; gap: 16px; }
-  .modelCard, .modelCard:first-child { min-height: 390px; border: 1px solid rgba(255,244,223,.7); }
+  .modelCards { grid-template-columns: 1fr; }
+  .modelCard { min-height: 390px; }
   .modelTree { height: 170px; }
   .modelCard:hover .modelTree { transform: scale(1.06); }
   .depthGrid { grid-template-columns: repeat(2, 1fr); }

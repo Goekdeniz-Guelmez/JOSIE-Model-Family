@@ -13,8 +13,8 @@ const collections = [
     status: "Current",
     title: "Depth on demand.",
     description:
-      "Gabliterated Qwen3.5 models with five selectable reasoning depths and native tool calling, plus an instruct-only 3B on Ministral 3—fine-tuned on constitution-guided conversations and real coding-agent traces, end to end on Apple Silicon.",
-    details: ["0.8B", "2B", "3B Instruct", "4B", "9B", "5 reasoning depths", "Tool calling"],
+      "Gabliterated Qwen3.5 models with five selectable reasoning depths and native tool calling, plus instruct-only 3B and 8B models on Ministral 3—fine-tuned on constitution-guided conversations and real coding-agent traces, end to end on Apple Silicon.",
+    details: ["0.8B", "2B", "3B Instruct", "4B", "8B Instruct", "9B", "5 reasoning depths", "Tool calling"],
     href: JOSIE_3_COLLECTION,
     featured: true,
   },
@@ -92,6 +92,16 @@ const josieThreeModels = [
     specs: [["LM params", "4.21B"], ["Layers", "32"], ["Context", "262K"]],
   },
   {
+    size: "8B",
+    name: "JOSIE-3 8B",
+    base: "Ministral 3",
+    note: "Instruct-only release",
+    href: "https://huggingface.co/josie-labs/JOSIE-3-8B-OSS",
+    tree: "/josie-3-8b-tree.svg",
+    treeAlt: "Tall dotted JOSIE tree with glowing leaves and stars",
+    specs: [["LM params", "8.49B"], ["Layers", "34"], ["Context", "262K"]],
+  },
+  {
     size: "9B",
     name: "JOSIE-3 9B",
     base: "Qwen3.5",
@@ -150,7 +160,7 @@ const reportFigures = [
   ["724", "agentic tasks across 34 seed categories, with 7,409 tool schemas"],
   ["164×", "faster Gated DeltaNet backward pass than MLX’s built-in one at 2K tokens"],
   ["1 Mac", "for every run: Gabliteration, fine-tuning and export, all on Apple Silicon"],
-  ["40K", "Phase 1 instruct conversations generated under the JOSIE constitution: the data behind the instruct-only 3B"],
+  ["40K", "Phase 1 instruct conversations generated under the JOSIE constitution: the data behind the instruct-only 3B and 8B"],
   ["38.0M", "trained assistant tokens in Phase 2; the system prompt and user turns are context only"],
   ["7.7 GB", "to hold the 9B for Gabliteration in 4-bit memory instead of 17.9 GB, with the edit itself exact in bf16"],
 ];
@@ -256,7 +266,7 @@ export default function Home() {
       <section className="modelRange" id="josie-three">
         <div className="shell">
           <div className="rangeLead" data-reveal>
-            <div><span>JOSIE—3 range</span><p>Five sizes, two architectures, one new generation.</p></div>
+            <div><span>JOSIE—3 range</span><p>Six sizes, two architectures, one new generation.</p></div>
             <h2>Meet the<br /><em>new family.</em></h2>
             <div className="rangeActions">
               <a href={JOSIE_3_COLLECTION} target="_blank" rel="noreferrer">
@@ -289,7 +299,7 @@ export default function Home() {
             ))}
           </div>
           <p className="rangeNote" data-reveal>
-            The 0.8B, 2B, 4B and 9B are Qwen3.5 vision-language checkpoints—Gated DeltaNet linear attention plus gated full attention—with five reasoning depths and agentic training. The 3B is the special one: built on Mistral AI’s Ministral 3 3B and trained only on JOSIE-3’s Phase 1 instruct conversations, with no reasoning and no agentic data. Apache 2.0.
+            The 0.8B, 2B, 4B and 9B are Qwen3.5 vision-language checkpoints—Gated DeltaNet linear attention plus gated full attention—with five reasoning depths and agentic training. The 3B and 8B are the instruct-only pair: built on Mistral AI’s Ministral 3 3B and 8B Instruct and trained only on JOSIE-3’s Phase 1 conversations, with no reasoning and no agentic data. Apache 2.0.
           </p>
         </div>
       </section>
@@ -307,7 +317,7 @@ export default function Home() {
         <div className="sectionLead" data-reveal>
           <span>Reasoning depth</span>
           <h2>Think as much<br />as the task needs.</h2>
-          <p>The Qwen3.5-based JOSIE-3 models carry five reasoning depths in one checkpoint. Pick one through the chat template; each was trained on matching reasoning traces. Share = portion of the conversational training data at that depth. The 3B is instruct-only and always answers directly.</p>
+          <p>The Qwen3.5-based JOSIE-3 models carry five reasoning depths in one checkpoint. Pick one through the chat template; each was trained on matching reasoning traces. Share = portion of the conversational training data at that depth. The Ministral-based 3B and 8B are instruct-only and always answer directly.</p>
         </div>
         <div className="depthGrid">
           {reasoningDepths.map((item, index) => (

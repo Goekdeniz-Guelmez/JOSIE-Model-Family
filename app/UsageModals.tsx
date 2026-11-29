@@ -7,14 +7,15 @@ const models = [
   "josie-labs/JOSIE-3-2B-OSS",
   "josie-labs/JOSIE-3-3B-OSS",
   "josie-labs/JOSIE-3-4B-OSS",
+  "josie-labs/JOSIE-3-8B-OSS",
   "josie-labs/JOSIE-3-9B-OSS",
 ];
 
 const depths = ["none", "low", "medium", "high", "ultra"] as const;
 type Depth = (typeof depths)[number];
 
-// The 3B is instruct-only: its template has no reasoning switch.
-const INSTRUCT_ONLY = new Set(["josie-labs/JOSIE-3-3B-OSS"]);
+// The Ministral-based models are instruct-only: their templates have no reasoning switch.
+const INSTRUCT_ONLY = new Set(["josie-labs/JOSIE-3-3B-OSS", "josie-labs/JOSIE-3-8B-OSS"]);
 
 const templateArg = (model: string, depth: Depth) => {
   if (INSTRUCT_ONLY.has(model)) return "";
@@ -129,7 +130,7 @@ export default function UsageModals() {
           </div>
           <pre><code>{currentSnippet}</code></pre>
           {INSTRUCT_ONLY.has(model) ? (
-            <p className="instructNote">The 3B is instruct-only: no reasoning depths, it always answers directly.</p>
+            <p className="instructNote">This model is instruct-only: no reasoning depths, it always answers directly.</p>
           ) : (
             <div className="inferenceSettings">
               <span>Reasoning depth</span>
