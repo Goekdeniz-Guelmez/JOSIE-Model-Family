@@ -21,7 +21,7 @@ const RESULTS: {
   {
     size: "8B",
     base: "Ministral-3-8B-Base-2512",
-    josie: null,
+    josie: 88.8,
     baseScore: 88.0,
     baseNote: "Ministral 3 base scores as reported by Mistral (Ministral 3 paper), not run in our setup.",
   },
