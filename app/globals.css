@@ -282,9 +282,8 @@ html.has-scrolled .scrollGlassEdge { opacity: 1; }
 .figure:nth-child(4n+1) { border-left: 1px solid var(--ink); }
 .figure strong { font-size: clamp(2.6rem, 4.4vw, 4.6rem); font-weight: 560; letter-spacing: -.06em; line-height: .9; color: var(--deep-orange); }
 .figure p { margin: 0; line-height: 1.5; font-size: .9rem; }
-.reportStatus { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
-.reportStatus > div { background: var(--paper); padding: 34px; }
-.reportStatus > div:first-child { background: var(--orange-surface); color: #fff4df; }
+.reportStatus { margin-top: 56px; }
+.reportStatus > div { background: var(--orange-surface); color: #fff4df; padding: 34px; }
 .reportStatus span { text-transform: uppercase; letter-spacing: .14em; font-size: .6rem; }
 .reportStatus h3 { margin: 22px 0 14px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1; letter-spacing: -.03em; }
 .reportStatus p { margin: 0; line-height: 1.6; max-width: 560px; }
@@ -438,7 +437,6 @@ html.has-scrolled .scrollGlassEdge { opacity: 1; }
   .depth { min-height: 260px; }
   .figureGrid { grid-template-columns: repeat(2, 1fr); }
   .figure:nth-child(4n+1) { border-left: 0; }.figure:nth-child(2n+1) { border-left: 1px solid var(--ink); }
-  .reportStatus { grid-template-columns: 1fr; }
   .collection { grid-template-columns: 46px 1fr; }
   .collectionLink { grid-column: 2; margin-top: 18px; }
   .collectionTop { display: block; }.collectionTop > span { display: inline-block; margin-top: 18px; }

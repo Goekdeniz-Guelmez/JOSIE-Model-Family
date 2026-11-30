@@ -105,7 +105,7 @@ const josieThreeModels = [
     size: "9B",
     name: "JOSIE-3 9B",
     base: "Qwen3.5",
-    note: "Largest release",
+    note: "Trained across two Macs",
     href: "https://huggingface.co/josie-labs/JOSIE-3-9B-OSS",
     tree: "/josie-3-9b-tree.svg",
     treeAlt: "Full-grown dotted JOSIE tree with glowing leaves and stars",
@@ -159,7 +159,7 @@ const reportFigures = [
   ["5", "reasoning depths trained from one checkpoint, selected in the chat template"],
   ["724", "agentic tasks across 34 seed categories, with 7,409 tool schemas"],
   ["164×", "faster Gated DeltaNet backward pass than MLX’s built-in one at 2K tokens"],
-  ["1 Mac", "for every run: Gabliteration, fine-tuning and export, all on Apple Silicon"],
+  ["2 Macs", "to train the 9B: a Mac mini M4 (32 GB) and a MacBook Pro M4 Pro (24 GB) in data-parallel over one USB-C cable; every other size trained on a single Mac"],
   ["40K", "Phase 1 instruct conversations generated under the JOSIE constitution: the data behind the instruct-only 3B and 8B"],
   ["38.0M", "trained assistant tokens in Phase 2; the system prompt and user turns are context only"],
   ["7.7 GB", "to hold the 9B for Gabliteration in 4-bit memory instead of 17.9 GB, with the edit itself exact in bf16"],
@@ -369,11 +369,6 @@ export default function Home() {
           ))}
         </div>
         <div className="reportStatus" data-reveal>
-          <div>
-            <span>Known issue</span>
-            <h3>Not uncensored yet.</h3>
-            <p>The refusal edit removed refusal phrasing far more than refusal itself. A model judge still counts 61–78% of held-out harmful prompts as declined by the trained 0.8B at every depth, most of all with reasoning on. The report documents this openly.</p>
-          </div>
           <div>
             <span>Next</span>
             <h3>JOSIE-3.5</h3>
