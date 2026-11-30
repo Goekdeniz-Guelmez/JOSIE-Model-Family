@@ -1,6 +1,7 @@
 import UsageModals from "./UsageModals";
 import ScrollEffects from "./ScrollEffects";
 import ConstitutionAudioPlayer from "./ConstitutionAudioPlayer";
+import BenchmarkChart from "./BenchmarkChart";
 import { publicAsset } from "./publicAsset";
 
 const JOSIE_3_COLLECTION = "https://huggingface.co/collections/josie-labs/josie-3-oss-6b09bb5a1c0da21d95ecffa1";
@@ -12,8 +13,8 @@ const collections = [
     status: "Current",
     title: "Depth on demand.",
     description:
-      "Gabliterated Qwen3.5 models with five selectable reasoning depths and native tool calling, fine-tuned on constitution-guided conversations and real coding-agent traces—end to end on Apple Silicon.",
-    details: ["0.8B", "2B", "4B", "9B", "5 reasoning depths", "Tool calling", "Vision"],
+      "Gabliterated Qwen3.5 models with five selectable reasoning depths and native tool calling, plus instruct-only 3B and 8B models on Ministral 3—fine-tuned on constitution-guided conversations and real coding-agent traces, end to end on Apple Silicon.",
+    details: ["0.8B", "2B", "3B Instruct", "4B", "8B Instruct", "9B", "5 reasoning depths", "Tool calling"],
     href: JOSIE_3_COLLECTION,
     featured: true,
   },
@@ -53,6 +54,7 @@ const josieThreeModels = [
   {
     size: "0.8B",
     name: "JOSIE-3 0.8B",
+    base: "Qwen3.5",
     note: "Pocket release",
     href: "https://huggingface.co/josie-labs/JOSIE-3-0.8B-OSS",
     tree: "/josie-3-0.8b-tree.svg",
@@ -62,6 +64,7 @@ const josieThreeModels = [
   {
     size: "2B",
     name: "JOSIE-3 2B",
+    base: "Qwen3.5",
     note: "Everyday release",
     href: "https://huggingface.co/josie-labs/JOSIE-3-2B-OSS",
     tree: "/josie-3-2b-tree.svg",
@@ -69,8 +72,19 @@ const josieThreeModels = [
     specs: [["LM params", "1.88B"], ["Layers", "24"], ["Context", "262K"]],
   },
   {
+    size: "3B",
+    name: "JOSIE-3 3B",
+    base: "Ministral 3",
+    note: "Instruct-only release",
+    href: "https://huggingface.co/josie-labs/JOSIE-3-3B-OSS",
+    tree: "/josie-3-3b-tree.svg",
+    treeAlt: "Young dotted JOSIE tree with glowing leaves",
+    specs: [["LM params", "3.4B"], ["Layers", "26"], ["Context", "262K"]],
+  },
+  {
     size: "4B",
     name: "JOSIE-3 4B",
+    base: "Qwen3.5",
     note: "Capable release",
     href: "https://huggingface.co/josie-labs/JOSIE-3-4B-OSS",
     tree: "/josie-3-4b-tree.svg",
@@ -78,8 +92,19 @@ const josieThreeModels = [
     specs: [["LM params", "4.21B"], ["Layers", "32"], ["Context", "262K"]],
   },
   {
+    size: "8B",
+    name: "JOSIE-3 8B",
+    base: "Ministral 3",
+    note: "Instruct-only release",
+    href: "https://huggingface.co/josie-labs/JOSIE-3-8B-OSS",
+    tree: "/josie-3-8b-tree.svg",
+    treeAlt: "Tall dotted JOSIE tree with glowing leaves and stars",
+    specs: [["LM params", "8.49B"], ["Layers", "34"], ["Context", "262K"]],
+  },
+  {
     size: "9B",
     name: "JOSIE-3 9B",
+    base: "Qwen3.5",
     note: "Largest release",
     href: "https://huggingface.co/josie-labs/JOSIE-3-9B-OSS",
     tree: "/josie-3-9b-tree.svg",
@@ -135,8 +160,8 @@ const reportFigures = [
   ["724", "agentic tasks across 34 seed categories, with 7,409 tool schemas"],
   ["164×", "faster Gated DeltaNet backward pass than MLX’s built-in one at 2K tokens"],
   ["1 Mac", "for every run: Gabliteration, fine-tuning and export, all on Apple Silicon"],
-  ["+14.8", "TruthfulQA points for the 0.8B over its Qwen3.5 base with thinking off (26.2 → 41.0)"],
-  ["68.2", "ARC-Challenge for the 0.8B at ultra depth, up from 63.6 for the base"],
+  ["40K", "Phase 1 instruct conversations generated under the JOSIE constitution: the data behind the instruct-only 3B and 8B"],
+  ["38.0M", "trained assistant tokens in Phase 2; the system prompt and user turns are context only"],
   ["7.7 GB", "to hold the 9B for Gabliteration in 4-bit memory instead of 17.9 GB, with the edit itself exact in bf16"],
 ];
 
@@ -202,6 +227,7 @@ export default function Home() {
         <a className="brand" href="#top">JOSIE</a>
         <div className="navLinks">
           <a href="#josie-three">JOSIE-3</a>
+          <a href="#benchmarks">Benchmarks</a>
           <a href="#reasoning">Reasoning</a>
           <a href="#agentic">Agentic</a>
           <a href="#report">Report</a>
@@ -240,7 +266,7 @@ export default function Home() {
       <section className="modelRange" id="josie-three">
         <div className="shell">
           <div className="rangeLead" data-reveal>
-            <div><span>JOSIE—3 range</span><p>Four sizes, five reasoning depths, one new generation.</p></div>
+            <div><span>JOSIE—3 range</span><p>Six sizes, two architectures, one new generation.</p></div>
             <h2>Meet the<br /><em>new family.</em></h2>
             <div className="rangeActions">
               <a href={JOSIE_3_COLLECTION} target="_blank" rel="noreferrer">
@@ -268,21 +294,30 @@ export default function Home() {
                   ))}
                 </dl>
                 <span className="modelRule" />
-                <div className="modelFoot"><span>JOSIE—3 · Hugging Face</span><span>↗</span></div>
+                <div className="modelFoot"><span>Built on {model.base}</span><span>↗</span></div>
               </a>
             ))}
           </div>
           <p className="rangeNote" data-reveal>
-            All four are full Qwen3.5 vision-language checkpoints: Gated DeltaNet linear attention plus gated full attention, fine-tuned with LoRA and merged back in bf16. Apache 2.0.
+            The 0.8B, 2B, 4B and 9B are Qwen3.5 vision-language checkpoints—Gated DeltaNet linear attention plus gated full attention—with five reasoning depths and agentic training. The 3B and 8B are the instruct-only pair: built on Mistral AI’s Ministral 3 3B and 8B Instruct and trained only on JOSIE-3’s Phase 1 conversations, with no reasoning and no agentic data. Apache 2.0.
           </p>
         </div>
+      </section>
+
+      <section className="benchmarks shell" id="benchmarks">
+        <div className="sectionLead" data-reveal>
+          <span>Benchmarks</span>
+          <h2>Measured against<br />the base.</h2>
+          <p>ARC-Challenge with reasoning off: each JOSIE-3 model against the base model it was fine-tuned from. More benchmarks and the remaining sizes will follow.</p>
+        </div>
+        <div data-reveal><BenchmarkChart /></div>
       </section>
 
       <section className="reasoning shell" id="reasoning">
         <div className="sectionLead" data-reveal>
           <span>Reasoning depth</span>
           <h2>Think as much<br />as the task needs.</h2>
-          <p>Every JOSIE-3 model carries five reasoning depths in one checkpoint. Pick one through the chat template; each was trained on matching reasoning traces. Share = portion of the conversational training data at that depth.</p>
+          <p>The Qwen3.5-based JOSIE-3 models carry five reasoning depths in one checkpoint. Pick one through the chat template; each was trained on matching reasoning traces. Share = portion of the conversational training data at that depth. The Ministral-based 3B and 8B are instruct-only and always answer directly.</p>
         </div>
         <div className="depthGrid">
           {reasoningDepths.map((item, index) => (
@@ -305,7 +340,7 @@ export default function Home() {
           </div>
           <div className="ethosCopy">
             <p className="lead">
-              JOSIE-3 is the first JOSIE release trained on agentic traces: full multi-turn runs of five coding-agent harnesses, normalised to native Qwen3.5 tool calls.
+              JOSIE-3 is the first JOSIE release trained on agentic traces: full multi-turn runs of five coding-agent harnesses, normalised to native Qwen3.5 tool calls for the Qwen3.5-based sizes.
             </p>
             <div className="ethosPoints">
               {harnesses.map((harness, index) => (
@@ -346,7 +381,7 @@ export default function Home() {
           </div>
         </div>
         <div className="constitutionCta" data-reveal>
-          <div><span>PDF edition</span><p>The JOSIE-3 technical report: data, Gabliteration, the Apple Silicon training system and the evaluation so far. Benchmarks for the 2B and 4B are still running.</p></div>
+          <div><span>PDF edition</span><p>The JOSIE-3 technical report: data, Gabliteration, the Apple Silicon training system and the evaluation so far.</p></div>
           <a className="constitutionDownload" href={publicAsset("JOSIE-3_technical_report.pdf")} download="JOSIE-3_technical_report.pdf">
             <span>Download report</span><span aria-hidden="true">↓</span>
           </a>
