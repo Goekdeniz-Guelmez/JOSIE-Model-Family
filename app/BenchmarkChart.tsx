@@ -10,21 +10,9 @@ const RESULTS: {
 }[] = [
   { size: "0.8B", base: "Qwen3.5-0.8B", josie: 66.4, baseScore: 63.6 },
   { size: "2B", base: "Qwen3.5-2B", josie: 81.9, baseScore: 41.7 },
-  {
-    size: "3B",
-    base: "Ministral-3-3B-Base-2512",
-    josie: null,
-    baseScore: 85.5,
-    baseNote: "Ministral 3 base scores as reported by Mistral (Ministral 3 paper), not run in our setup.",
-  },
+  { size: "3B", base: "Ministral-3-3B-Instruct-2512", josie: 83.6, baseScore: 64.2 },
   { size: "4B", base: "Qwen3.5-4B", josie: 92.0, baseScore: 51.5 },
-  {
-    size: "8B",
-    base: "Ministral-3-8B-Base-2512",
-    josie: 88.8,
-    baseScore: 88.0,
-    baseNote: "Ministral 3 base scores as reported by Mistral (Ministral 3 paper), not run in our setup.",
-  },
+  { size: "8B", base: "Ministral-3-8B-Instruct-2512", josie: 88.8, baseScore: 71.9 },
   { size: "9B", base: "Qwen3.5-9B", josie: 94.5, baseScore: 54.5, josieNote: "JOSIE-3 9B measured with 8-bit quantized weights." },
 ];
 
