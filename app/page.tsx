@@ -13,7 +13,7 @@ const collections = [
     status: "Current",
     title: "Depth on demand.",
     description:
-      "Gabliterated Qwen3.5 models with five selectable reasoning depths and native tool calling, plus instruct-only 3B and 8B models on Ministral 3—fine-tuned on constitution-guided conversations and real coding-agent traces, end to end on Apple Silicon.",
+      "The largest and strongest JOSIE generation yet, trained on the best dataset in the family’s history: gabliterated Qwen3.5 models with five selectable reasoning depths and native tool calling, plus instruct-only 3B and 8B models on Ministral 3—end to end on Apple Silicon.",
     details: ["0.8B", "2B", "3B Instruct", "4B", "8B Instruct", "9B", "5 reasoning depths", "Tool calling"],
     href: JOSIE_3_COLLECTION,
     featured: true,
@@ -266,7 +266,7 @@ export default function Home() {
       <section className="modelRange" id="josie-three">
         <div className="shell">
           <div className="rangeLead" data-reveal>
-            <div><span>JOSIE—3 range</span><p>Six sizes, two architectures, one new generation.</p></div>
+            <div><span>JOSIE—3 range</span><p>The largest, most capable JOSIE family yet: six sizes, two architectures.</p></div>
             <h2>Meet the<br /><em>new family.</em></h2>
             <div className="rangeActions">
               <a href={JOSIE_3_COLLECTION} target="_blank" rel="noreferrer">
