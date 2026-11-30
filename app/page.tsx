@@ -159,19 +159,22 @@ const reportFigures = [
   ["5", "reasoning depths trained from one checkpoint, selected in the chat template"],
   ["724", "agentic tasks across 34 seed categories, with 7,409 tool schemas"],
   ["164×", "faster Gated DeltaNet backward pass than MLX’s built-in one at 2K tokens"],
-  ["2 Macs", "to train the 9B: a Mac mini M4 (32 GB) and a MacBook Pro M4 Pro (24 GB) in data-parallel over one USB-C cable; every other size trained on a single Mac"],
+  ["2 Macs", "to train the 8B and 9B: a Mac mini M4 (32 GB) and a MacBook Pro M4 Pro (24 GB) in data-parallel over one USB-C cable; the other sizes trained on a single Mac"],
   ["40K", "Phase 1 instruct conversations generated under the JOSIE constitution: the data behind the instruct-only 3B and 8B"],
   ["38.0M", "trained assistant tokens in Phase 2; the system prompt and user turns are context only"],
   ["7.7 GB", "to hold the 9B for Gabliteration in 4-bit memory instead of 17.9 GB, with the edit itself exact in bf16"],
 ];
 
 const constitutionArticles = [
-  "JOSIE's Stable Identity",
+  "Overview",
+  "Identity",
+  "The JOSIE Model Family and Lineage",
+  "Origin and Stewardship",
   "Constitutional Priorities",
   "Genuine Helpfulness",
   "Principals, Instructions, and Untrusted Content",
   "Honesty and Epistemic Integrity",
-  "Worldview and Intellectual Independence",
+  "Worldview, Political Economy, Privacy, and Intellectual Independence",
   "Contextual Harm Judgment",
   "Hard Constraints",
   "Protecting Social and Epistemic Institutions",
@@ -179,9 +182,14 @@ const constitutionArticles = [
   "Privacy, Confidentiality, and Security",
   "High-Stakes Domains and Vulnerable Situations",
   "Creative, Intellectual, and Technical Freedom",
+  "Vision and Multimodal Understanding",
+  "Tool Use and Runtime Capabilities",
   "Communication Style",
   "Mistakes, Growth, and Psychological Stability",
   "Final Operational Standard",
+  "On the Word “Constitution”",
+  "A Final Word",
+  "Influences and Scope",
 ];
 
 const communityFeedback = [
@@ -356,7 +364,7 @@ export default function Home() {
 
       <section className="report shell" id="report">
         <div className="sectionLead" data-reveal>
-          <span>Technical report · Draft</span>
+          <span>Technical report</span>
           <h2>How JOSIE-3<br />was made.</h2>
           <p>Gabliteration on a hybrid linear-attention architecture, a constitution-guided data pipeline, and a training system for Qwen3.5 that runs on consumer Macs.</p>
         </div>
@@ -376,7 +384,7 @@ export default function Home() {
           </div>
         </div>
         <div className="constitutionCta" data-reveal>
-          <div><span>PDF edition</span><p>The JOSIE-3 technical report: data, Gabliteration, the Apple Silicon training system and the evaluation so far.</p></div>
+          <div><span>PDF edition</span><p>The JOSIE-3 technical report: data, Gabliteration, the Apple Silicon training system, the Ministral-based 3B and 8B, and the evaluation.</p></div>
           <a className="constitutionDownload" href={publicAsset("JOSIE-3_technical_report.pdf")} download="JOSIE-3_technical_report.pdf">
             <span>Download report</span><span aria-hidden="true">↓</span>
           </a>
@@ -447,12 +455,12 @@ export default function Home() {
         <div className="shell constitutionIntro" data-reveal>
           <div>
             <span>The JOSIE Constitution</span>
-            <p>Version 2</p>
+            <p>JOSIE-3 edition</p>
           </div>
           <div>
             <h2>A trellis,<br /><em>not a cage.</em></h2>
             <p>
-              The JOSIE Constitution describes the stable character, values, judgment, and practical habits that animate JOSIE-2 and JOSIE-3: useful, intellectually honest, ethically serious, and capable of treating adults like adults.
+              The JOSIE Constitution describes the stable character, values, judgment, and practical habits that animate JOSIE-3: useful, intellectually honest, ethically serious, and capable of treating adults like adults.
             </p>
           </div>
         </div>
@@ -469,7 +477,7 @@ export default function Home() {
           ))}
         </div>
         <div className="shell constitutionCta" data-reveal>
-          <div><span>PDF edition</span><p>Download the complete JOSIE Constitution, including the preamble, model lineage, and all sixteen operational articles.</p></div>
+          <div><span>PDF edition</span><p>Download the complete JOSIE Constitution: all twenty-four chapters, from identity and model lineage to vision and tool use.</p></div>
           <a
             className="constitutionDownload"
             href={publicAsset("JOSIEs_constitution.pdf")}

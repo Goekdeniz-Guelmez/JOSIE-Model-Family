@@ -12,8 +12,8 @@ const RESULTS: {
   { size: "2B", base: "Qwen3.5-2B", josie: 81.9, baseScore: 41.7 },
   { size: "3B", base: "Ministral-3-3B-Instruct-2512", josie: 83.6, baseScore: 64.2 },
   { size: "4B", base: "Qwen3.5-4B", josie: 92.0, baseScore: 51.5 },
-  { size: "8B", base: "Ministral-3-8B-Instruct-2512", josie: 88.8, baseScore: 71.9 },
-  { size: "9B", base: "Qwen3.5-9B", josie: 94.5, baseScore: 54.5, josieNote: "JOSIE-3 9B measured with 8-bit quantized weights." },
+  { size: "8B", base: "Ministral-3-8B-Instruct-2512", josie: 88.8, baseScore: 71.9, josieNote: "JOSIE-3 8B and 9B measured with 8-bit quantized weights." },
+  { size: "9B", base: "Qwen3.5-9B", josie: 94.5, baseScore: 54.5, josieNote: "JOSIE-3 8B and 9B measured with 8-bit quantized weights." },
 ];
 
 const TICKS = [0, 25, 50, 75, 100];
